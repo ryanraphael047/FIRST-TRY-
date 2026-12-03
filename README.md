@@ -1,19 +1,21 @@
 # Scout
 
-Scout is a responsive website-discovery directory for finding places to shop, sell, search for work, hire help, travel, learn, and explore online money services.
+Scout is a responsive directory for discovering and comparing websites for shopping, selling, jobs, services, travel, learning, and money tools.
 
 ## Run it
 
 Open `index.html` in a modern browser. No build step, dependencies, API keys, or account are required.
 
-## Features
+## Directory features
 
-- Search by website name, category, or related keywords, with live filtering
-- Browse organized categories from the sidebar, quick-start buttons, or category chips
-- Save and remove favorite websites; the shortlist is stored locally in the browser
-- Optional dark theme, remembered on the current device
-- Keyboard shortcut `/` focuses search; `Escape` clears it
-- Responsive laptop, tablet, and mobile layouts; reduced-motion preference supported
+- 140 listed destinations: 20 sites in each of 7 categories
+- Search by name, category, purpose, strengths, or trade-offs
+- Category counts, live result totals, and alphabetical or score sorting
+- Expandable comparison notes for each listing: best for, upside, and trade-off
+- Saved-site shortlist and optional dark theme, remembered locally in your browser
+- Responsive laptop, tablet, and mobile layouts; keyboard search shortcut `/`; `Escape` clears search
 - External destinations open in a new tab with safe `rel` attributes
 
-Scout is an independent directory, not an endorsement or verification service. Listed websites have their own terms, fees, privacy practices, and content. Check each service directly before using it.
+## About scores and listing notes
+
+The displayed “Scout score” is an initial editorial guide estimate, not a user-review average, independent audit, or live verified rating. Upsides and trade-offs are general directory notes. Features, fees, availability, coverage, and policies can change by country and over time. Scout does not endorse or verify third-party services; check official sites and their terms before using them. Financial products involve risk and the directory is not financial advice.

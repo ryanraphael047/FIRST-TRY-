@@ -1,262 +1,211 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta name="description" content="Discover useful websites for shopping, selling, finding work, travel, learning, and more.">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Explore and compare 140 websites for shopping, selling, jobs, services, travel, learning, and money.">
   <title>Scout — find your next destination</title>
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #17213a; --muted: #788198; --line: #e8eaf2; --paper: #fff; --canvas: #f6f7fb;
-      --purple: #6b55e8; --purple-dark: #5742ce; --shadow: 0 16px 42px rgba(33,39,67,.09);
-      --soft-purple: #f0edff; --surface: #fbfbfe;
-    }
-    [data-theme="dark"] {
-      color-scheme: dark; --ink: #f1f2fb; --muted: #a4abc0; --line: #303449; --paper: #202338;
-      --canvas: #171a2a; --purple: #a294ff; --purple-dark: #b6aaff; --soft-purple: #302b4d;
-      --surface: #25283c; --shadow: 0 16px 42px rgba(0,0,0,.25);
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--canvas); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; transition: background .2s, color .2s; }
-    button, input { font: inherit; }
-    button { color: inherit; }
-    a { color: inherit; text-decoration: none; }
-    :focus-visible { outline: 3px solid #9a8bff; outline-offset: 3px; }
-    .app { display: grid; grid-template-columns: 252px minmax(0,1fr); min-height: 100vh; max-width: 1600px; margin: auto; }
-    .sidebar { position: sticky; top: 0; height: 100vh; background: var(--paper); border-right: 1px solid var(--line); padding: 27px 17px; display: flex; flex-direction: column; }
-    .brand { display: flex; align-items: center; gap: 11px; padding: 0 12px 30px; font-size: 21px; font-weight: 800; letter-spacing: -.8px; }
-    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; color: white; border-radius: 12px; background: linear-gradient(145deg,#8c78ff,#5d46d6); box-shadow: 0 7px 17px #6b55e844; font-size: 23px; }
-    .nav-label { margin: 12px 12px 9px; color: var(--muted); opacity: .8; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
-    .nav { display: grid; gap: 4px; }
-    .nav-button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 0; border-radius: 10px; text-align: left; color: var(--muted); background: transparent; cursor: pointer; transition: .18s ease; }
-    .nav-button:hover { color: var(--ink); background: var(--surface); }
-    .nav-button.active { color: var(--purple-dark); background: var(--soft-purple); font-weight: 750; }
-    .nav-icon { width: 20px; text-align: center; font-size: 17px; }
-    .side-tip { margin-top: auto; padding: 15px 13px; border: 1px solid var(--line); border-radius: 13px; color: var(--muted); background: var(--surface); font-size: 11px; line-height: 1.6; }
-    .side-tip strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 12px; }
-    main { min-width: 0; padding: 25px clamp(22px,4vw,58px) 42px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
-    .breadcrumbs { color: var(--muted); font-size: 13px; }
-    .breadcrumbs strong { color: var(--ink); }
-    .top-actions { display: flex; align-items: center; gap: 11px; }
-    .top-note { color: var(--muted); font-size: 12px; }
-    .icon-button { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); cursor: pointer; transition: .18s; }
-    .icon-button:hover { border-color: var(--purple); transform: translateY(-1px); }
-    .welcome { margin-bottom: 22px; }
-    .eyebrow { color: var(--purple-dark); font-size: 11px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; }
-    h1 { margin: 9px 0 7px; font-size: clamp(29px,4vw,41px); line-height: 1.12; letter-spacing: -1.8px; }
-    .welcome p { margin: 0; color: var(--muted); font-size: 14px; }
-    .hero { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 220px; align-items: center; gap: 20px; min-height: 170px; padding: 25px 29px; margin-bottom: 23px; border-radius: 19px; color: white; background: radial-gradient(ellipse at 87% 14%,#b4a5ff 0,transparent 31%), radial-gradient(ellipse at 5% 110%,#3bc9ae 0,transparent 31%), linear-gradient(112deg,#5541c9,#8069ed 68%,#9b83f5); box-shadow: 0 16px 36px #6752da30; overflow: hidden; }
-    .hero:after { position: absolute; right: 118px; bottom: -100px; width: 250px; height: 250px; border: 1px solid #ffffff24; border-radius: 50%; content: ""; }
-    .hero h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.55px; }
-    .hero p { max-width: 520px; margin: 0; color: #eeeaff; font-size: 13px; line-height: 1.6; }
-    .hero-art { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 9px; height: 100px; }
-    .hero-tile { display: grid; place-items: center; width: 57px; height: 57px; border: 1px solid #ffffff45; border-radius: 18px; background: #ffffff20; box-shadow: 0 10px 24px #34219b26; font-size: 26px; transform: rotate(-8deg); animation: float 4s ease-in-out infinite; }
-    .hero-tile:nth-child(2) { transform: translateY(-12px) rotate(5deg); animation-delay: .4s; background: #ffffff34; }
-    .hero-tile:nth-child(3) { transform: rotate(9deg); animation-delay: .8s; }
-    @keyframes float { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-    .intent-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; }
-    .intent { display: flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 100px; color: var(--ink); background: var(--paper); font-size: 12px; font-weight: 650; cursor: pointer; transition: .18s; }
-    .intent:hover { border-color: #b9afff; color: var(--purple-dark); transform: translateY(-1px); }
-    .search-wrap { position: relative; margin-bottom: 22px; }
-    .search-icon { position: absolute; top: 50%; left: 16px; transform: translateY(-50%); color: var(--muted); font-size: 20px; pointer-events: none; }
-    #search { width: 100%; height: 54px; padding: 0 91px 0 47px; border: 1px solid var(--line); border-radius: 13px; outline: none; background: var(--paper); color: var(--ink); box-shadow: 0 5px 16px #20284a08; transition: .2s; }
-    #search:focus { border-color: #b7adff; box-shadow: 0 0 0 4px #6b55e817; }
-    #search::placeholder { color: var(--muted); opacity: .8; }
-    .shortcut { position: absolute; top: 50%; right: 13px; transform: translateY(-50%); padding: 4px 7px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 10px; }
-    .clear-search { display: none; position: absolute; top: 50%; right: 15px; transform: translateY(-50%); border: 0; color: var(--muted); background: transparent; font-size: 19px; cursor: pointer; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 0 0 13px; }
-    .section-heading h2 { margin: 0; font-size: 17px; letter-spacing: -.35px; }
-    .result-count { color: var(--muted); font-size: 12px; }
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 1px 0 15px; scrollbar-width: thin; }
-    .chip { flex: 0 0 auto; padding: 8px 13px; border: 1px solid var(--line); border-radius: 100px; color: var(--muted); background: var(--paper); font-size: 12px; font-weight: 650; cursor: pointer; transition: .18s; }
-    .chip:hover { border-color: #c9c1ff; color: var(--purple-dark); }
-    .chip.active { border-color: var(--purple); color: white; background: #6b55e8; }
-    .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
-    .card { position: relative; display: flex; min-height: 192px; flex-direction: column; padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); box-shadow: 0 3px 12px #20284a05; transition: transform .18s, box-shadow .18s, border-color .18s; animation: appear .28s both; }
-    @keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
-    .card:hover { transform: translateY(-3px); border-color: #d7d1ff; box-shadow: var(--shadow); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .site-icon { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 13px; background: linear-gradient(145deg,var(--card-tint,#eeeaff),var(--paper)); font-size: 22px; }
-    .card-actions { display: flex; align-items: center; gap: 7px; }
-    .badge { padding: 5px 8px; border-radius: 100px; color: var(--muted); background: var(--surface); font-size: 10px; font-weight: 700; }
-    .save-button { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: var(--paper); cursor: pointer; }
-    .save-button:hover, .save-button.saved { border-color: #e5a0b7; color: #d94d79; background: #fff0f4; }
-    [data-theme="dark"] .save-button.saved { background: #482b3a; }
-    .card h3 { margin: 13px 0 5px; font-size: 15px; letter-spacing: -.2px; }
-    .card p { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.55; }
-    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
-    .card-link { display: inline-flex; align-items: center; gap: 5px; color: var(--purple-dark); font-size: 12px; font-weight: 750; }
-    .domain { overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-    .arrow { transition: transform .18s; }
-    .card:hover .arrow { transform: translateX(3px); }
-    .empty { display: none; padding: 44px 18px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); text-align: center; background: var(--paper); }
-    .empty strong { display: block; margin-bottom: 5px; color: var(--ink); }
-    .empty button { margin-top: 12px; padding: 8px 12px; border: 0; border-radius: 8px; color: white; background: var(--purple); cursor: pointer; }
-    .footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.7; }
-    .toast { position: fixed; z-index: 10; right: 24px; bottom: 24px; padding: 11px 15px; border-radius: 10px; color: white; background: #25283c; box-shadow: var(--shadow); font-size: 12px; opacity: 0; translate: 0 8px; pointer-events: none; transition: .2s; }
-    .toast.show { opacity: 1; translate: 0 0; }
-    @media (max-width: 1050px) { .cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-    @media (max-width: 720px) {
-      .app { display: block; padding-bottom: 70px; }
-      .sidebar { position: fixed; z-index: 5; top: auto; right: 0; bottom: 0; left: 0; width: 100%; height: 66px; padding: 5px 7px; border-top: 1px solid var(--line); border-right: 0; box-shadow: 0 -7px 20px #20284a08; }
-      .brand,.nav-label,.side-tip { display: none; }
-      .nav { display: flex; align-items: center; justify-content: flex-start; gap: 5px; height: 100%; overflow-x: auto; scrollbar-width: none; }
-      .nav-button { flex: 0 0 auto; flex-direction: column; justify-content: center; gap: 2px; min-width: 62px; padding: 3px 6px; border-radius: 8px; font-size: 9px; }
-      .nav-icon { font-size: 16px; }
-      main { padding: 19px 17px 28px; }
-      .topbar { margin-bottom: 22px; }
-      .top-note { display: none; }
-      .hero { grid-template-columns: 1fr; min-height: 148px; padding: 21px; }
-      .hero-art { display: none; }
-      .cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-      .card { min-height: 188px; padding: 13px; }
-      .badge { font-size: 9px; }
-    }
-    @media (max-width: 420px) { .cards { grid-template-columns: 1fr; } .card { min-height: 166px; } .welcome p { font-size: 13px; } .hero h2 { font-size: 19px; } }
-    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+    :root{color-scheme:light;--ink:#17213a;--muted:#788198;--line:#e8eaf2;--paper:#fff;--canvas:#f6f7fb;--purple:#6b55e8;--purple-dark:#5742ce;--soft:#f0edff;--surface:#fbfbfe;--shadow:0 16px 42px #21274316}
+    [data-theme=dark]{color-scheme:dark;--ink:#f1f2fb;--muted:#a4abc0;--line:#303449;--paper:#202338;--canvas:#171a2a;--purple:#a294ff;--purple-dark:#b6aaff;--soft:#302b4d;--surface:#25283c;--shadow:0 16px 42px #0004}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .2s,color .2s}button,input,select{font:inherit;color:inherit}a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid #9a8bff;outline-offset:3px}
+    .app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh;max-width:1600px;margin:auto}.sidebar{position:sticky;top:0;height:100vh;background:var(--paper);border-right:1px solid var(--line);padding:26px 16px;display:flex;flex-direction:column;overflow:auto}.brand{display:flex;align-items:center;gap:11px;padding:0 12px 25px;font-size:21px;font-weight:800;letter-spacing:-.8px}.brand-mark{display:grid;place-items:center;width:35px;height:35px;border-radius:12px;color:white;background:linear-gradient(145deg,#8c78ff,#5d46d6);font-size:23px;box-shadow:0 7px 17px #6b55e844}.nav-label{margin:12px 12px 9px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.nav{display:grid;gap:4px}.nav-button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 11px;border:0;border-radius:10px;text-align:left;color:var(--muted);background:transparent;cursor:pointer;transition:.18s}.nav-button:hover{color:var(--ink);background:var(--surface)}.nav-button.active{color:var(--purple-dark);background:var(--soft);font-weight:750}.nav-icon{width:20px;text-align:center;font-size:16px}.nav-count{margin-left:auto;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}.side-tip{margin-top:auto;padding:14px 12px;border:1px solid var(--line);border-radius:13px;color:var(--muted);background:var(--surface);font-size:11px;line-height:1.6}.side-tip strong{display:block;color:var(--ink);font-size:12px}
+    main{min-width:0;padding:24px clamp(20px,4vw,58px) 42px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.breadcrumbs{color:var(--muted);font-size:13px}.breadcrumbs strong{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:10px}.top-note{color:var(--muted);font-size:12px}.icon-button{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:var(--paper);cursor:pointer}.welcome{margin-bottom:20px}.eyebrow{color:var(--purple-dark);font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}h1{margin:9px 0 7px;font-size:clamp(29px,4vw,41px);line-height:1.12;letter-spacing:-1.8px}.welcome p{margin:0;color:var(--muted);font-size:14px}
+    .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 205px;align-items:center;gap:20px;min-height:156px;padding:24px 28px;margin-bottom:19px;border-radius:19px;color:white;background:radial-gradient(ellipse at 87% 14%,#b4a5ff 0,transparent 31%),radial-gradient(ellipse at 5% 110%,#3bc9ae 0,transparent 31%),linear-gradient(112deg,#5541c9,#8069ed 68%,#9b83f5);box-shadow:0 16px 36px #6752da30;overflow:hidden}.hero h2{margin:0 0 8px;font-size:22px;letter-spacing:-.55px}.hero p{max-width:580px;margin:0;color:#eeeaff;font-size:13px;line-height:1.6}.hero-art{display:flex;align-items:center;justify-content:center;gap:9px}.hero-tile{display:grid;place-items:center;width:56px;height:56px;border:1px solid #ffffff45;border-radius:18px;background:#ffffff20;font-size:26px;transform:rotate(-8deg);animation:float 4s ease-in-out infinite}.hero-tile:nth-child(2){transform:translateY(-10px) rotate(5deg);animation-delay:.4s;background:#ffffff34}.hero-tile:nth-child(3){transform:rotate(9deg);animation-delay:.8s}@keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+    .stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 17px}.stat{display:flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--line);border-radius:10px;color:var(--muted);background:var(--paper);font-size:11px}.stat strong{color:var(--ink);font-size:13px}.intent-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.intent{padding:8px 11px;border:1px solid var(--line);border-radius:100px;background:var(--paper);font-size:11px;font-weight:650;cursor:pointer}.intent:hover{border-color:#b9afff;color:var(--purple-dark)}
+    .search-wrap{position:relative;margin-bottom:19px}.search-icon{position:absolute;top:50%;left:16px;transform:translateY(-50%);color:var(--muted);font-size:20px;pointer-events:none}#search{width:100%;height:52px;padding:0 95px 0 47px;border:1px solid var(--line);border-radius:13px;outline:none;background:var(--paper);box-shadow:0 5px 16px #20284a08}#search:focus{border-color:#b7adff;box-shadow:0 0 0 4px #6b55e817}#search::placeholder{color:var(--muted)}.shortcut,.clear-search{position:absolute;top:50%;right:13px;transform:translateY(-50%)}.shortcut{padding:4px 7px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:10px}.clear-search{display:none;border:0;color:var(--muted);background:transparent;font-size:19px;cursor:pointer}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 0 11px}.section-heading h2{margin:0;font-size:17px;letter-spacing:-.35px}.result-count{color:var(--muted);font-size:12px}.chips{display:flex;gap:8px;overflow-x:auto;padding:1px 0 14px;scrollbar-width:thin}.chip{flex:0 0 auto;padding:8px 12px;border:1px solid var(--line);border-radius:100px;color:var(--muted);background:var(--paper);font-size:11px;font-weight:650;cursor:pointer}.chip.active{border-color:var(--purple);color:white;background:#6b55e8}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:1px 0 12px}.toolbar-note{color:var(--muted);font-size:11px}.sort-select{padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font-size:11px}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{display:flex;min-width:0;flex-direction:column;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:0 3px 12px #20284a05;transition:transform .18s,box-shadow .18s,border-color .18s;animation:appear .24s both}.card:hover{transform:translateY(-2px);border-color:#d7d1ff;box-shadow:var(--shadow)}@keyframes appear{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.site-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,var(--tint,#eeeaff),var(--paper));font-size:21px}.card-actions{display:flex;align-items:center;gap:6px}.badge{padding:4px 7px;border-radius:100px;color:var(--muted);background:var(--surface);font-size:9px;font-weight:700}.save-button{display:grid;place-items:center;width:29px;height:29px;border:1px solid var(--line);border-radius:9px;color:var(--muted);background:var(--paper);cursor:pointer}.save-button.saved{color:#d94d79;background:#fff0f4}.card h3{margin:11px 0 4px;font-size:14px}.card p{margin:0 0 9px;color:var(--muted);font-size:11px;line-height:1.5}.rating-row{display:flex;align-items:center;gap:7px;margin:0 0 9px}.stars{color:#df9a26;letter-spacing:1px;font-size:12px}.score{font-size:11px;font-weight:800}.score-caption{color:var(--muted);font-size:9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}.card-link{display:inline-flex;align-items:center;gap:4px;color:var(--purple-dark);font-size:11px;font-weight:750}.domain{overflow:hidden;color:var(--muted);font-size:9px;text-overflow:ellipsis;white-space:nowrap}.detail-toggle{width:100%;padding:8px 0 0;margin-top:8px;border:0;border-top:1px solid var(--line);color:var(--purple-dark);background:transparent;text-align:left;font-size:10px;font-weight:700;cursor:pointer}.details{display:none;padding-top:9px}.details.open{display:block}.detail-line{margin:0 0 7px;color:var(--muted);font-size:10px;line-height:1.5}.detail-line strong{color:var(--ink)}.detail-line.up strong{color:#208367}.detail-line.down strong{color:#ad633f}.empty{display:none;padding:38px 18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center;background:var(--paper)}.empty strong{display:block;margin-bottom:5px;color:var(--ink)}.empty button{margin-top:11px;padding:8px 12px;border:0;border-radius:8px;color:white;background:var(--purple);cursor:pointer}.footer{margin-top:27px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.7}.toast{position:fixed;z-index:10;right:22px;bottom:22px;padding:11px 15px;border-radius:10px;color:white;background:#25283c;box-shadow:var(--shadow);font-size:12px;opacity:0;translate:0 8px;pointer-events:none;transition:.2s}.toast.show{opacity:1;translate:0 0}
+    @media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.app{display:block;padding-bottom:70px}.sidebar{position:fixed;z-index:5;top:auto;right:0;bottom:0;left:0;width:100%;height:66px;padding:5px 7px;border-top:1px solid var(--line);border-right:0;box-shadow:0 -7px 20px #20284a08}.brand,.nav-label,.side-tip{display:none}.nav{display:flex;align-items:center;gap:5px;height:100%;overflow-x:auto;scrollbar-width:none}.nav-button{flex:0 0 auto;flex-direction:column;justify-content:center;gap:1px;min-width:58px;padding:3px 5px;font-size:9px}.nav-icon{font-size:15px}.nav-count{margin:0;font-size:8px}main{padding:18px 15px 25px}.topbar{margin-bottom:20px}.top-note{display:none}.hero{grid-template-columns:1fr;min-height:139px;padding:20px}.hero-art{display:none}.cards{gap:9px}.card{padding:12px}.toolbar-note{max-width:58%}}@media(max-width:430px){.cards{grid-template-columns:1fr}.card{min-height:0}.hero h2{font-size:19px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
-<body>
-  <div class="app">
-    <aside class="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Scout home"><span class="brand-mark" aria-hidden="true">⌕</span> scout</a>
-      <div class="nav-label">Explore</div>
-      <nav class="nav" aria-label="Website categories" id="category-nav">
-        <button class="nav-button active" data-category="All" type="button"><span class="nav-icon" aria-hidden="true">◫</span>All websites</button>
-        <button class="nav-button" data-category="Shopping" type="button"><span class="nav-icon" aria-hidden="true">🛍️</span>Shopping</button>
-        <button class="nav-button" data-category="Sell" type="button"><span class="nav-icon" aria-hidden="true">↗</span>Sell online</button>
-        <button class="nav-button" data-category="Jobs" type="button"><span class="nav-icon" aria-hidden="true">💼</span>Jobs & careers</button>
-        <button class="nav-button" data-category="Services" type="button"><span class="nav-icon" aria-hidden="true">✦</span>Services</button>
-        <button class="nav-button" data-category="Travel" type="button"><span class="nav-icon" aria-hidden="true">✈️</span>Travel</button>
-        <button class="nav-button" data-category="Learning" type="button"><span class="nav-icon" aria-hidden="true">📚</span>Learning</button>
-        <button class="nav-button" data-category="Money" type="button"><span class="nav-icon" aria-hidden="true">💳</span>Money</button>
-        <button class="nav-button" data-category="Saved" type="button"><span class="nav-icon" aria-hidden="true">♥</span>Saved sites</button>
-      </nav>
-      <div class="side-tip"><strong>Scout smart 💡</strong>Scout is a directory, not an endorsement. Check each site's terms, fees, and safety before you sign up or pay.</div>
-    </aside>
-
-    <main id="home">
-      <header class="topbar">
-        <div class="breadcrumbs">Discover <span aria-hidden="true"> / </span> <strong id="breadcrumb-current">All websites</strong></div>
-        <div class="top-actions"><span class="top-note">Your shortcut to the web</span><button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button></div>
-      </header>
-      <section class="welcome" aria-labelledby="page-title">
-        <span class="eyebrow">A little more found</span>
-        <h1 id="page-title">Your next great find starts here.</h1>
-        <p>One friendly place to find the websites that help you get things done.</p>
-      </section>
-      <section class="hero" aria-label="Welcome to Scout">
-        <div><h2>Big plans? Start with a little Scout.</h2><p>Find your next shop, side-hustle, job, trip, or skill. Browse a hand-picked directory of useful places across the web.</p></div>
-        <div class="hero-art" aria-hidden="true"><span class="hero-tile">🛒</span><span class="hero-tile">💻</span><span class="hero-tile">🌍</span></div>
-      </section>
-      <div class="intent-row" aria-label="Quick start">
-        <button class="intent" type="button" data-go="Shopping">🛍️ I want to shop</button>
-        <button class="intent" type="button" data-go="Sell">📦 I want to sell</button>
-        <button class="intent" type="button" data-go="Jobs">💼 I need a job</button>
-        <button class="intent" type="button" data-go="Services">✨ I need a service</button>
-      </div>
-      <div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Try ‘handmade gifts’, ‘remote jobs’ or ‘learn coding’…" autocomplete="off" aria-label="Search by website, category, or what you need"><span class="shortcut" id="shortcut-hint" aria-hidden="true">/ to search</span><button class="clear-search" id="clear-search" type="button" aria-label="Clear search">×</button></div>
-      <section aria-labelledby="category-title">
-        <div class="section-heading"><h2 id="category-title">Find your kind of thing</h2><span class="result-count" id="result-count" aria-live="polite"></span></div>
-        <div class="chips" id="category-chips" aria-label="Filter by category"></div>
-      </section>
-      <section aria-labelledby="sites-title">
-        <div class="section-heading"><h2 id="sites-title">Popular destinations</h2></div>
-        <div class="cards" id="cards"></div>
-        <div class="empty" id="empty"><strong id="empty-title">Nothing here just yet</strong><span id="empty-copy">Try another search or choose a different category.</span><br><button type="button" id="reset-filters">Show all websites</button></div>
-      </section>
-      <footer class="footer">Scout is an independent directory. We don't own, verify, or endorse third-party websites; links open in a new tab. Always review a service's own terms, fees, privacy details, and safety information before using it.</footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<body><div class="app">
+  <aside class="sidebar" aria-label="Main navigation"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">⌕</span> scout</a><div class="nav-label">Explore categories</div><nav class="nav" id="category-nav" aria-label="Website categories"></nav><div class="side-tip"><strong>Scout smart 💡</strong>Directory notes and scores are an at-a-glance starting point, not verified reviews. Check current prices, availability, safety, and terms on each service.</div></aside>
+  <main id="home"><header class="topbar"><div class="breadcrumbs">Discover <span aria-hidden="true"> / </span><strong id="breadcrumb-current">All websites</strong></div><div class="top-actions"><span class="top-note">Your shortcut to the web</span><button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button></div></header>
+    <section class="welcome"><span class="eyebrow">A little more found</span><h1>Your next great find starts here.</h1><p>Browse, search, and compare useful places across the web—all in one friendly directory.</p></section>
+    <section class="hero" aria-label="Welcome to Scout"><div><h2>Big plans? Start with a little Scout.</h2><p>Find your next shop, side-hustle, job, trip, skill, or money tool. Compare what each service is for and what to consider before you dive in.</p></div><div class="hero-art" aria-hidden="true"><span class="hero-tile">🛒</span><span class="hero-tile">💻</span><span class="hero-tile">🌍</span></div></section>
+    <div class="stats" aria-label="Directory summary"><div class="stat">🗂️ <strong id="total-sites">0</strong> websites</div><div class="stat">📚 <strong id="total-categories">0</strong> categories</div><div class="stat">♥ <strong id="saved-total">0</strong> saved</div></div>
+    <div class="intent-row" aria-label="Quick start"><button class="intent" data-go="Shopping" type="button">🛍️ Shop</button><button class="intent" data-go="Sell" type="button">📦 Sell</button><button class="intent" data-go="Jobs" type="button">💼 Find work</button><button class="intent" data-go="Services" type="button">✨ Find help</button></div>
+    <div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Try ‘handmade gifts’, ‘remote jobs’ or ‘learn coding’…" autocomplete="off" aria-label="Search websites, categories, or needs"><span class="shortcut" id="shortcut-hint" aria-hidden="true">/ to search</span><button class="clear-search" id="clear-search" type="button" aria-label="Clear search">×</button></div>
+    <section aria-labelledby="category-title"><div class="section-heading"><h2 id="category-title">Browse sections</h2><span class="result-count" id="result-count" aria-live="polite"></span></div><div class="chips" id="category-chips" aria-label="Filter by category"></div></section>
+    <section aria-labelledby="sites-title"><div class="section-heading"><h2 id="sites-title">Popular destinations</h2></div><div class="toolbar"><span class="toolbar-note" id="toolbar-note">Compare the guide score, best-for notes, upsides, and trade-offs.</span><label class="sort-label"><span class="sr-only">Sort websites</span><select class="sort-select" id="sort"><option value="score">Highest score</option><option value="name">A–Z</option></select></label></div><div class="cards" id="cards"></div><div class="empty" id="empty"><strong id="empty-title">No websites found</strong><span id="empty-copy">Try another search or choose a different category.</span><br><button type="button" id="reset-filters">Show all websites</button></div></section>
+    <footer class="footer"><strong>About scores and notes:</strong> “Scout score” is a preliminary directory guide estimate, not a customer rating, independent audit, or current review average. Pros and trade-offs are brief general observations; offers, fees, features, coverage, and policies can change by country and over time. Scout does not endorse or verify these third-party services. Check official sites before sharing information, paying, buying, selling, or applying. External links open in a new tab.</footer>
+  </main></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
-    const websites = [
-      { name: 'Alibaba', category: 'Shopping', icon: '🌐', tint: '#e8f4ff', description: 'Explore wholesale products and connect with suppliers around the world.', url: 'https://www.alibaba.com/', tags: 'wholesale supplier bulk products import sourcing' },
-      { name: 'Amazon', category: 'Shopping', icon: '📦', tint: '#fff2df', description: 'Browse a wide range of products for everyday shopping.', url: 'https://www.amazon.com/', tags: 'buy products retail online shop marketplace' },
-      { name: 'Etsy', category: 'Shopping', icon: '🧶', tint: '#fff0e8', description: 'Discover handmade goods, creative pieces, and vintage finds.', url: 'https://www.etsy.com/', tags: 'handmade crafts gifts vintage art' },
-      { name: 'eBay', category: 'Sell', icon: '🔨', tint: '#edf3ff', description: 'Buy and sell new or pre-loved items through online listings.', url: 'https://www.ebay.com/', tags: 'resell auction secondhand marketplace used' },
-      { name: 'Shopify', category: 'Sell', icon: '🛍️', tint: '#e8f7eb', description: 'Create an online store and manage your own business.', url: 'https://www.shopify.com/', tags: 'store ecommerce business products entrepreneur' },
-      { name: 'LinkedIn Jobs', category: 'Jobs', icon: '💼', tint: '#e9f4ff', description: 'Search for roles and build your professional network.', url: 'https://www.linkedin.com/jobs/', tags: 'career employment professional work networking' },
-      { name: 'Indeed', category: 'Jobs', icon: '🔎', tint: '#eaf2ff', description: 'Search job listings and explore opportunities near you.', url: 'https://www.indeed.com/', tags: 'career employment hiring work vacancies' },
-      { name: 'Remote OK', category: 'Jobs', icon: '🌴', tint: '#e7f7f1', description: 'Browse remote-work listings from companies around the world.', url: 'https://remoteok.com/', tags: 'remote jobs work from home career online' },
-      { name: 'Upwork', category: 'Services', icon: '🧑‍💻', tint: '#e9f8f2', description: 'Find freelance professionals or offer your skills to clients.', url: 'https://www.upwork.com/', tags: 'freelance hire design writing development' },
-      { name: 'Fiverr', category: 'Services', icon: '✨', tint: '#eaf8ed', description: 'Browse creative and professional services from freelancers.', url: 'https://www.fiverr.com/', tags: 'freelance creative logo design editing gigs' },
-      { name: 'Taskrabbit', category: 'Services', icon: '🧰', tint: '#fff2e4', description: 'Find local help for everyday tasks and home projects.', url: 'https://www.taskrabbit.com/', tags: 'local help handyman tasks home cleaning' },
-      { name: 'Booking.com', category: 'Travel', icon: '🏨', tint: '#e9f3ff', description: 'Look for places to stay and plan your next trip.', url: 'https://www.booking.com/', tags: 'hotel accommodation vacation holiday booking' },
-      { name: 'Skyscanner', category: 'Travel', icon: '✈️', tint: '#e9f4ff', description: 'Compare flight options to help plan your journey.', url: 'https://www.skyscanner.com/', tags: 'flights airfare travel holiday compare' },
-      { name: 'Coursera', category: 'Learning', icon: '🎓', tint: '#edf0ff', description: 'Explore online courses and professional learning programs.', url: 'https://www.coursera.org/', tags: 'education study courses skills online university' },
-      { name: 'Khan Academy', category: 'Learning', icon: '📖', tint: '#e9f7ee', description: 'Learn subjects at your own pace with free lessons.', url: 'https://www.khanacademy.org/', tags: 'education school lessons free study math' },
-      { name: 'Duolingo', category: 'Learning', icon: '🦉', tint: '#eff8e6', description: 'Practice languages in short, bite-sized lessons.', url: 'https://www.duolingo.com/', tags: 'language learn languages practice lessons' },
-      { name: 'PayPal', category: 'Money', icon: '💳', tint: '#eaf0ff', description: 'Explore online payment tools for personal and business use.', url: 'https://www.paypal.com/', tags: 'payments money send receive online' },
-      { name: 'Wise', category: 'Money', icon: '💸', tint: '#e9f8f0', description: 'Learn about international money transfers and multi-currency accounts.', url: 'https://wise.com/', tags: 'money transfer international currency finance' }
-    ];
-    const categories = ['All', 'Shopping', 'Sell', 'Jobs', 'Services', 'Travel', 'Learning', 'Money'];
-    const categoryLabels = { All: 'All websites', Sell: 'Sell online', Jobs: 'Jobs & careers' };
-    let selected = 'All';
-    let saved = loadSaved();
-    const cardsEl = document.getElementById('cards');
-    const searchEl = document.getElementById('search');
-    const chipsEl = document.getElementById('category-chips');
-    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
-    function loadSaved() { try { return JSON.parse(localStorage.getItem('scout-saved') || '[]'); } catch { return []; } }
-    function storeSaved() { try { localStorage.setItem('scout-saved', JSON.stringify(saved)); } catch { showToast('Could not save on this device.'); } }
-    function showToast(message) { const toast = document.getElementById('toast'); toast.textContent = message; toast.classList.add('show'); clearTimeout(showToast.timer); showToast.timer = setTimeout(() => toast.classList.remove('show'), 2100); }
-    function setCategory(category) {
-      selected = category;
-      document.querySelectorAll('.nav-button').forEach(button => { const active = button.dataset.category === category; button.classList.toggle('active', active); button.setAttribute('aria-current', active ? 'page' : 'false'); });
-      document.querySelectorAll('.chip').forEach(button => { const active = button.dataset.category === category; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
-      document.getElementById('breadcrumb-current').textContent = categoryLabels[category] || category;
-      document.getElementById('sites-title').textContent = category === 'Saved' ? 'Your saved websites' : category === 'All' ? 'Popular destinations' : `${categoryLabels[category] || category} destinations`;
-      render();
-    }
-    function render() {
-      const term = searchEl.value.trim().toLowerCase();
-      const matches = websites.filter(site => {
-        const inCategory = selected === 'All' || selected === 'Saved' ? (selected !== 'Saved' || saved.includes(site.name)) : site.category === selected;
-        const text = `${site.name} ${site.category} ${site.description} ${site.tags}`.toLowerCase();
-        return inCategory && (!term || text.includes(term));
-      });
-      cardsEl.innerHTML = matches.map((site, index) => {
-        const isSaved = saved.includes(site.name);
-        const safeName = escapeHTML(site.name), safeCategory = escapeHTML(site.category), safeDescription = escapeHTML(site.description), safeUrl = escapeHTML(site.url), safeDomain = escapeHTML(new URL(site.url).hostname.replace(/^www\./, ''));
-        return `<article class="card" style="--card-tint:${site.tint};animation-delay:${Math.min(index,8)*35}ms"><div class="card-top"><span class="site-icon" aria-hidden="true">${site.icon}</span><div class="card-actions"><span class="badge">${safeCategory}</span><button class="save-button${isSaved ? ' saved' : ''}" type="button" data-save="${safeName}" aria-label="${isSaved ? 'Remove' : 'Save'} ${safeName} ${isSaved ? 'from' : 'to'} saved websites" aria-pressed="${isSaved}">${isSaved ? '♥' : '♡'}</button></div></div><h3>${safeName}</h3><p>${safeDescription}</p><div class="card-bottom"><a class="card-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${safeName}; opens in a new tab">Visit website <span class="arrow" aria-hidden="true">→</span></a><span class="domain">${safeDomain}</span></div></article>`;
-      }).join('');
-      cardsEl.style.display = matches.length ? 'grid' : 'none';
-      const empty = document.getElementById('empty');
-      empty.style.display = matches.length ? 'none' : 'block';
-      document.getElementById('empty-title').textContent = selected === 'Saved' && !saved.length ? 'Your shortlist is ready' : 'No websites found';
-      document.getElementById('empty-copy').textContent = selected === 'Saved' && !saved.length ? 'Tap the heart on any website to keep it here for later.' : 'Try another search or choose a different category.';
-      document.getElementById('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'website' : 'websites'}${selected === 'Saved' ? ' saved' : ''}`;
-      document.getElementById('clear-search').style.display = term ? 'block' : 'none';
-      document.getElementById('shortcut-hint').style.display = term ? 'none' : 'block';
-      document.getElementById('reset-filters').style.display = selected === 'Saved' && !saved.length ? 'none' : 'inline-block';
-    }
-    categories.forEach(category => {
-      const button = document.createElement('button'); button.type = 'button'; button.className = `chip${category === 'All' ? ' active' : ''}`;
-      button.dataset.category = category; button.textContent = category === 'All' ? 'Everything' : category; button.setAttribute('aria-pressed', String(category === 'All'));
-      button.addEventListener('click', () => setCategory(category)); chipsEl.appendChild(button);
-    });
-    document.querySelectorAll('.nav-button').forEach(button => button.addEventListener('click', () => setCategory(button.dataset.category)));
-    document.querySelectorAll('.intent').forEach(button => button.addEventListener('click', () => { setCategory(button.dataset.go); document.getElementById('sites-title').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
-    searchEl.addEventListener('input', render);
-    document.getElementById('clear-search').addEventListener('click', () => { searchEl.value = ''; render(); searchEl.focus(); });
-    document.getElementById('reset-filters').addEventListener('click', () => { searchEl.value = ''; setCategory('All'); });
-    cardsEl.addEventListener('click', event => {
-      const button = event.target.closest('[data-save]'); if (!button) return;
-      const name = button.dataset.save;
-      if (saved.includes(name)) { saved = saved.filter(item => item !== name); showToast(`${name} removed from saved sites`); }
-      else { saved.push(name); showToast(`${name} saved for later`); }
-      storeSaved(); render();
-    });
-    const themeButton = document.getElementById('theme-toggle');
-    function setTheme(theme) { document.documentElement.dataset.theme = theme; themeButton.textContent = theme === 'dark' ? '☀' : '☾'; themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`); try { localStorage.setItem('scout-theme', theme); } catch {} }
-    let initialTheme = 'light'; try { initialTheme = localStorage.getItem('scout-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
-    setTheme(initialTheme); themeButton.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
-    document.addEventListener('keydown', event => { if (event.key === '/' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) { event.preventDefault(); searchEl.focus(); } if (event.key === 'Escape' && document.activeElement === searchEl) { searchEl.value = ''; render(); searchEl.blur(); } });
-    render();
+    // Each directory entry: name, URL, short overview, Scout guide score, best for, upside, trade-off.
+    // Scores are editorial guide estimates, not imported user reviews or verified live ratings.
+    const directory = {
+      Shopping: [
+        ['Amazon','https://www.amazon.com/','Broad online marketplace for everyday products.','4.4','Convenience and broad selection','Huge range; familiar checkout and delivery options.','Third-party sellers vary; compare sellers, return terms, and total cost.'],
+        ['Alibaba','https://www.alibaba.com/','Wholesale marketplace connecting buyers with suppliers.','4.0','Bulk sourcing and supplier discovery','Large supplier network; useful for comparing wholesale offers.','Minimum orders, shipping, customs, and supplier checks need attention.'],
+        ['Etsy','https://www.etsy.com/','Marketplace centered on handmade, creative, and vintage goods.','4.3','Unique gifts and independent makers','Distinctive items; direct access to many small sellers.','Product quality, shipping time, and return rules vary by shop.'],
+        ['eBay','https://www.ebay.com/','Marketplace for new, used, collectible, and auction listings.','4.2','Finding pre-owned and hard-to-find items','Broad resale selection; both fixed-price and auction formats.','Inspect seller history, item condition, and shipping details.'],
+        ['Walmart','https://www.walmart.com/','Retailer for groceries, household goods, and general merchandise.','4.2','Everyday household shopping','Wide everyday range; pickup or delivery options in supported areas.','Marketplace items and services depend on location and seller.'],
+        ['Target','https://www.target.com/','U.S. retailer for home, clothing, beauty, groceries, and more.','4.1','Home and everyday retail in the U.S.','Curated store brands; convenient pickup in many locations.','Primarily U.S.-focused; stock and fulfillment vary by store.'],
+        ['AliExpress','https://www.aliexpress.com/','International marketplace with many independent sellers.','3.8','Low-cost items and product variety','Large catalog; many price points and international options.','Delivery times, product consistency, and import costs can vary.'],
+        ['Temu','https://www.temu.com/','Online marketplace offering a wide range of low-priced goods.','3.7','Browsing low-cost general merchandise','Broad catalog and frequent promotional pricing.','Check product details, delivery estimates, returns, and data settings.'],
+        ['Best Buy','https://www.bestbuy.com/','Electronics retailer for computers, appliances, and consumer tech.','4.2','Comparing mainstream electronics','Product specifications and support options are easy to browse.','Availability and services vary by country and store.'],
+        ['Newegg','https://www.newegg.com/','Online retailer and marketplace specializing in computer hardware.','4.0','PC parts and computing equipment','Detailed component listings; useful for PC builders.','Confirm seller, warranty, compatibility, and return conditions.'],
+        ['IKEA','https://www.ikea.com/','Furniture and home-goods retailer with planning resources.','4.3','Affordable furniture and home planning','Room planners and coordinated ranges help plan a space.','Assembly, delivery, stock, and return options depend on location.'],
+        ['Wayfair','https://www.wayfair.com/','Online retailer focused on furniture and home furnishings.','4.0','Browsing a large home-furnishings catalog','Extensive styles and product filters.','Check measurements, delivery arrangements, and return costs.'],
+        ['Chewy','https://www.chewy.com/','Online retailer for pet food, supplies, and pharmacy items.','4.3','Pet supplies and recurring essentials','Pet-focused catalog; autoship is available for eligible items.','Service area and prescription requirements can limit availability.'],
+        ['ASOS','https://www.asos.com/','Online fashion retailer with a broad clothing and accessories range.','4.0','Fashion discovery and outfit browsing','Large style selection and useful browsing filters.','Sizing, brand availability, shipping, and returns vary by market.'],
+        ['Zalando','https://www.zalando.com/','European fashion and lifestyle shopping platform.','4.1','Fashion shopping in supported European markets','Many brands in one place; country-specific storefronts.','Coverage, stock, and return terms are market dependent.'],
+        ['Mercado Libre','https://www.mercadolibre.com/','Major Latin American marketplace for shopping and services.','4.2','Marketplace shopping across Latin America','Broad regional reach and integrated marketplace tools.','Country-specific listings, payments, and delivery rules apply.'],
+        ['Rakuten','https://www.rakuten.com/','Shopping portal offering cashback at participating retailers.','3.9','Finding participating retailers and offers','Can surface promotions and rewards from partner stores.','Rewards depend on eligibility, tracking, and offer terms.'],
+        ['Costco','https://www.costco.com/','Membership-based warehouse retailer for bulk and everyday goods.','4.2','Bulk purchases and member deals','Bulk pricing and member services in supported regions.','Membership fees apply; pack size and availability may not suit everyone.'],
+        ['Nike','https://www.nike.com/','Official Nike store for footwear, apparel, and sports gear.','4.2','Nike products and brand releases','Direct brand listings and product information.','Prices, sizes, launches, and returns differ by country.'],
+        ['Depop','https://www.depop.com/','Social marketplace for secondhand fashion and independent sellers.','3.9','Pre-loved and vintage fashion','Resale-focused discovery and seller-led style finds.','Check measurements, authenticity, seller profile, and shipping terms.']
+      ],
+      Sell: [
+        ['Shopify','https://www.shopify.com/','Hosted tools for creating and managing an online store.','4.4','Building a standalone online shop','Store, checkout, and commerce tools in one platform.','Subscription and add-on costs; merchants handle marketing and operations.'],
+        ['Etsy','https://www.etsy.com/sell','Marketplace selling for handmade, vintage, and craft supplies.','4.1','Reaching shoppers for creative goods','Existing marketplace discovery and seller tools.','Fees and competition; listing rules and eligibility apply.'],
+        ['eBay','https://www.ebay.com/sellercenter','Marketplace tools for listing and selling many item types.','4.2','Resale, collectibles, and varied inventory','Large buyer marketplace; auction and fixed-price options.','Seller fees, disputes, shipping, and category rules need checking.'],
+        ['Amazon Seller','https://sell.amazon.com/','Seller program for listing products in Amazon marketplaces.','4.0','Scaling product sales on Amazon','Large potential customer base and fulfillment options.','Fees, competition, policies, and operational requirements can be complex.'],
+        ['Facebook Marketplace','https://www.facebook.com/marketplace/','Local and regional listings for buying and selling items.','3.8','Local peer-to-peer sales','Local discovery can make pickup straightforward.','Meet safely; scams, payment, and transaction support vary.'],
+        ['Craigslist','https://www.craigslist.org/','Local classified listings for goods, services, housing, and jobs.','3.6','Simple local classified listings','Direct local reach with a straightforward posting model.','Limited built-in safeguards; verify people and meet with care.'],
+        ['Poshmark','https://poshmark.com/','Social resale marketplace focused on fashion and accessories.','4.0','Reselling clothing and accessories','Fashion-specific audience and shipping workflow.','Fees, shipping rules, and seller protections apply; check current terms.'],
+        ['Depop','https://www.depop.com/','Social resale platform popular for secondhand and vintage fashion.','4.0','Selling distinctive pre-loved fashion','Visual storefront and community discovery.','Sales depend on presentation and audience; review fees and shipping.'],
+        ['Vinted','https://www.vinted.com/','Peer-to-peer marketplace for secondhand fashion and selected goods.','4.1','Clearing out pre-loved clothing','Resale-focused audience and listing tools.','Country coverage, categories, and seller protections differ.'],
+        ['Reverb','https://reverb.com/','Marketplace dedicated to new and used musical equipment.','4.2','Selling instruments and music gear','Specialist buyers and gear-focused listing details.','Payment, shipping, and selling fees; pack equipment carefully.'],
+        ['StockX','https://stockx.com/','Marketplace for sneakers, streetwear, electronics, and collectibles.','3.9','Trading selected collectible products','Structured marketplace and verification process for eligible items.','Authentication is not a guarantee of investment value; fees and rules apply.'],
+        ['WooCommerce','https://woocommerce.com/','Open-source commerce platform built for WordPress sites.','4.0','Customizable WordPress-based stores','Flexible extensions and control over store setup.','Hosting, maintenance, security, and extensions require management.'],
+        ['BigCommerce','https://www.bigcommerce.com/','Hosted ecommerce platform for growing online businesses.','4.1','Multi-channel and growing retail operations','Commerce features and integrations in a hosted service.','Plan limits, integrations, and setup complexity need comparison.'],
+        ['Squarespace Commerce','https://www.squarespace.com/ecommerce-website','Website builder with integrated store and presentation tools.','4.0','Design-led small business storefronts','Polished templates and website/store tools together.','Less freedom than custom builds; plan and payment fees vary.'],
+        ['Wix Stores','https://www.wix.com/ecommerce/website','Website builder with ecommerce features and business tools.','3.9','Quickly launching a small business website','Visual editor and bundled site features.','Plan limits and advanced store needs may affect fit.'],
+        ['Gumroad','https://gumroad.com/','Simple platform for selling digital products and memberships.','4.0','Direct sales of digital downloads','Fast product setup and creator-oriented checkout.','Fees and tax handling change; review current terms and your obligations.'],
+        ['Ko-fi','https://ko-fi.com/','Creator page for tips, memberships, and selected digital sales.','4.0','Creator support and small digital offerings','Simple supporter-facing page and lightweight tools.','Features and transaction costs depend on plan and payment method.'],
+        ['Patreon','https://www.patreon.com/','Membership platform for creators offering recurring supporter benefits.','4.0','Recurring memberships and community support','Membership tiers and supporter tools in one place.','Platform fees, payout terms, and ongoing content expectations matter.'],
+        ['Bonanza','https://www.bonanza.com/','Online marketplace for independent sellers and varied products.','3.7','Alternative marketplace storefronts','Seller tools and marketplace listing options.','Smaller audience than major marketplaces; compare fees and reach.'],
+        ['Square Online','https://squareup.com/us/en/online-store','Online store tools connected with Square commerce products.','4.0','Local businesses combining online and in-person sales','Can connect storefront workflows with Square tools.','Availability, processing rates, and features are country and plan dependent.']
+      ],
+      Jobs: [
+        ['LinkedIn Jobs','https://www.linkedin.com/jobs/','Job listings connected to professional profiles and networking.','4.3','Professional roles and networking','Search plus professional context and employer pages.','Listings and application quality vary; be cautious with unsolicited messages.'],
+        ['Indeed','https://www.indeed.com/','Broad job-search engine with employer and candidate tools.','4.3','Searching a wide range of job listings','Large listing collection and useful search filters.','Duplicate, expired, or external listings can appear; verify employers.'],
+        ['Glassdoor','https://www.glassdoor.com/Job/','Job search alongside company information and workplace reviews.','4.1','Researching employers while job hunting','Combines job discovery with employee perspectives.','Reviews are individual accounts, not a complete picture of a workplace.'],
+        ['ZipRecruiter','https://www.ziprecruiter.com/','Job marketplace with matching and application tools.','4.0','Broad job search and application discovery','Simple search and job alert features.','Matching is not a guarantee; confirm role details on employer pages.'],
+        ['Monster','https://www.monster.com/','Job board offering job search and career resources.','3.8','General job listings and career exploration','Established job-board format and resume resources.','Availability and listing freshness vary by location and occupation.'],
+        ['Wellfound','https://wellfound.com/jobs','Startup-focused job platform connecting companies and candidates.','4.1','Startup roles and company discovery','Startup context and role details are surfaced together.','Startup stability and compensation can vary considerably; research employers.'],
+        ['Remote OK','https://remoteok.com/','Remote job board listing roles from distributed companies.','3.9','Remote-first job discovery','Remote-focused filters and global listings.','Check time-zone, location, and work-authorization requirements.'],
+        ['We Work Remotely','https://weworkremotely.com/','Remote job listings across technology and other fields.','4.0','Remote-work roles across industries','Focused listings from remote-oriented employers.','Some roles require specific regions or seniority; verify each posting.'],
+        ['FlexJobs','https://www.flexjobs.com/','Job board focused on remote, flexible, and screened listings.','4.0','Flexible-work and remote job searches','Curated focus and flexible-work filters.','Paid subscription may be required; compare value and cancellation terms.'],
+        ['Dice','https://www.dice.com/','Technology and IT job-search platform.','4.0','Tech, engineering, and IT careers','Industry-specific search and career resources.','U.S.-centric listings and recruiter outreach may not suit everyone.'],
+        ['Built In','https://builtin.com/jobs','Technology-company job listings and workplace profiles.','4.0','Tech employers and startup roles','Company profiles and sector-specific discovery.','Coverage varies by city and market; confirm openings are current.'],
+        ['USAJOBS','https://www.usajobs.gov/','Official U.S. federal government job portal.','4.2','U.S. federal public-service roles','Direct official federal vacancy listings and application guidance.','Eligibility, documentation, and application steps can be detailed.'],
+        ['Idealist','https://www.idealist.org/en/jobs','Listings for nonprofit, social-impact, and community work.','4.0','Mission-driven and nonprofit careers','Focused on social-impact organizations and causes.','Role volume and compensation vary; review employer information carefully.'],
+        ['Handshake','https://joinhandshake.com/','Early-career job and internship platform used by institutions.','4.0','Students, graduates, and internships','Campus-focused opportunities and career events.','Access and features can depend on a school or institution.'],
+        ['CareerBuilder','https://www.careerbuilder.com/','General job-search site with career and resume resources.','3.7','General employment searches','Search tools and career content in one place.','Listing freshness and regional coverage differ; verify before applying.'],
+        ['Snagajob','https://www.snagajob.com/','Hourly and shift-work job listings in the U.S.','3.9','Hourly, local, and shift-based work','Focus on hourly roles and scheduling needs.','Primarily U.S.-focused; confirm pay, shifts, and employer legitimacy.'],
+        ['SimplyHired','https://www.simplyhired.com/','Job search engine aggregating listings from multiple sources.','3.8','Broad searches and salary exploration','Aggregated listings and search filters.','Listings may link elsewhere or be duplicated; check the original posting.'],
+        ['Job Bank Canada','https://www.jobbank.gc.ca/','Official Canadian government job-search service.','4.2','Jobs and career information in Canada','Government-run listings and Canadian labour-market resources.','Primarily relevant to Canada; eligibility varies by role.'],
+        ['Reed','https://www.reed.co.uk/jobs','UK job board with listings and career resources.','4.0','Job searches in the United Kingdom','Broad UK listings and training resources.','Mostly UK-oriented; verify recruiter and role details.'],
+        ['The Muse','https://www.themuse.com/search','Career platform with job discovery and employer profiles.','3.9','Employer research and career guidance','Company content and career advice support discovery.','Role inventory and geographic coverage can be narrower than large boards.']
+      ],
+      Services: [
+        ['Upwork','https://www.upwork.com/','Freelance marketplace for professional projects and contracts.','4.1','Hiring or offering remote professional skills','Project marketplace with work history and collaboration tools.','Fees, competition, and client screening matter; agree scope clearly.'],
+        ['Fiverr','https://www.fiverr.com/','Marketplace for packaged creative and professional freelance services.','4.0','Browsing fixed-scope creative services','Easy-to-compare service packages and freelancer profiles.','Service quality varies; clarify deliverables, revisions, and rights.'],
+        ['Taskrabbit','https://www.taskrabbit.com/','Local marketplace for household tasks and practical help.','4.0','Finding help with local everyday tasks','Task-focused booking and local availability in supported areas.','Coverage, rates, and task categories depend on your location.'],
+        ['Thumbtack','https://www.thumbtack.com/','Local professional discovery for home and personal services.','4.0','Comparing local service professionals','Search by project and location; request quotes.','Provider availability and quote quality vary; verify insurance and scope.'],
+        ['Angi','https://www.angi.com/','Home-service directory and project-matching platform.','3.8','Researching home improvement and repair services','Home-project categories and provider discovery.','Read current lead, quote, and service terms; independently vet providers.'],
+        ['Bark','https://www.bark.com/','Service marketplace connecting customers with local or online professionals.','3.8','Requesting quotes across service types','Broad range of professional categories.','Provider responses and pricing vary; compare credentials and terms.'],
+        ['Freelancer','https://www.freelancer.com/','Global marketplace for freelance projects and contests.','3.8','Posting projects and exploring freelance bids','Large range of skills and project formats.','Screen proposals and milestone terms; marketplace fees apply.'],
+        ['Toptal','https://www.toptal.com/','Talent network focused on experienced freelance professionals.','4.0','Finding experienced specialist talent','Screening and specialist matching are central to its pitch.','May be costly or selective; confirm fit, rates, and engagement terms.'],
+        ['99designs','https://99designs.com/','Design marketplace offering freelancer projects and design contests.','3.9','Branding and graphic-design projects','Design-specific portfolios and contest/project options.','Budget, ownership rights, and contest terms need careful review.'],
+        ['PeoplePerHour','https://www.peopleperhour.com/','Freelance marketplace for hourly and project-based work.','3.8','Freelance services and project matching','Offers and project listings across varied skills.','Availability, fees, and service quality depend on the individual provider.'],
+        ['Guru','https://www.guru.com/','Freelance platform for hiring independent professionals.','3.7','Comparing freelance proposals','Work profiles and project collaboration tools.','Review payment protections, fees, and provider history.'],
+        ['Catalant','https://gocatalant.com/','Marketplace for independent consultants and business expertise.','3.9','Business consulting and specialist projects','Focus on experienced independent professionals.','Enterprise-oriented engagements may not fit small budgets.'],
+        ['Rover','https://www.rover.com/','Pet-care marketplace for sitters, walkers, and boarding.','4.0','Finding pet care in supported locations','Profiles and booking options are pet-care specific.','Meet providers and confirm care, insurance, and emergency arrangements.'],
+        ['Care.com','https://www.care.com/','Caregiver discovery for child, senior, and household care.','3.8','Finding care providers and household help','Multiple care categories and profile discovery.','Care needs thorough identity, reference, and qualification checks.'],
+        ['Porch','https://porch.com/','Home-services directory and project support platform.','3.7','Home projects and contractor discovery','Project-oriented home-service categories.','Confirm provider credentials, quote details, and any platform fees.'],
+        ['Houzz','https://www.houzz.com/professionals','Home design inspiration and professional directory.','4.1','Finding home design and renovation inspiration','Visual portfolios connect ideas with professionals.','Project cost and professional quality vary; check references and contracts.'],
+        ['Handy','https://www.handy.com/','Home-services booking for cleaning and maintenance in supported areas.','3.7','Booking selected home services','Convenient booking for available local service categories.','Coverage, service scope, and cancellation terms vary by market.'],
+        ['Airtasker','https://www.airtasker.com/','Community marketplace for local tasks and freelance help.','3.9','Posting one-off tasks and finding local help','Flexible task listings and community offers.','Check tasker reviews, safety, and payment rules; availability is regional.'],
+        ['Malt','https://www.malt.com/','Freelance marketplace and network for independent professionals.','4.0','European freelance and consulting discovery','Professional profiles and project matching.','Geographic coverage, fees, and service categories differ.'],
+        ['DesignCrowd','https://www.designcrowd.com/','Creative marketplace for crowdsourced and freelance design projects.','3.7','Exploring design proposals and creative briefs','Multiple creative submissions can help with idea exploration.','Outcomes vary; define ownership, revisions, and payment conditions.']
+      ],
+      Travel: [
+        ['Booking.com','https://www.booking.com/','Accommodation search with properties in many destinations.','4.2','Comparing hotels and places to stay','Broad inventory and useful property filters.','Cancellation and payment policies are property-specific; read details.'],
+        ['Airbnb','https://www.airbnb.com/','Marketplace for vacation rentals, rooms, and experiences.','4.0','Alternative stays and host-led experiences','Distinctive accommodation choices and guest-host information.','Fees, house rules, and cancellation terms vary by listing.'],
+        ['Expedia','https://www.expedia.com/','Travel booking platform for flights, stays, cars, and packages.','4.0','Planning multiple parts of a trip','Trip components and package options can be compared together.','Changes and refunds depend on each supplier and fare.'],
+        ['Hotels.com','https://www.hotels.com/','Hotel search and booking site with destination guides.','3.9','Hotel comparisons and accommodation discovery','Filters and property information simplify browsing.','Rewards and cancellation terms can change; check booking details.'],
+        ['Agoda','https://www.agoda.com/','Accommodation and travel booking platform with strong Asia coverage.','4.0','Stays in Asia and international destinations','Broad property listings and regional coverage.','Prices, taxes, and cancellation terms require careful comparison.'],
+        ['KAYAK','https://www.kayak.com/','Travel search engine comparing flights, hotels, and rental cars.','4.1','Comparing travel options across providers','Search tools and price tracking support trip research.','Often redirects to providers; final prices and policies may differ.'],
+        ['Skyscanner','https://www.skyscanner.com/','Flight and travel search tool for comparing routes and dates.','4.2','Flexible flight-date and destination searches','Flexible date and destination exploration is useful for planning.','Bookings are usually completed with a separate provider.'],
+        ['Google Flights','https://www.google.com/travel/flights','Flight search and price comparison from Google.','4.3','Exploring routes, dates, and fare trends','Fast route and date comparisons with price tracking tools.','Not a booking provider; airline and agency terms govern purchase.'],
+        ['Tripadvisor','https://www.tripadvisor.com/','Travel planning site with destination information and traveler reviews.','4.0','Researching attractions, stays, and restaurants','Large body of traveler-submitted destination information.','Reviews are subjective; verify recent details with the venue.'],
+        ['Vrbo','https://www.vrbo.com/','Vacation-rental marketplace focused on entire-home stays.','4.0','Whole-home vacation rentals','Home-focused listings and group-stay discovery.','Property rules, fees, and cancellation policies differ by host.'],
+        ['Hostelworld','https://www.hostelworld.com/','Hostel booking platform for budget and social travel.','4.1','Hostels and budget accommodation','Hostel-specific reviews and discovery tools.','Room type and amenities vary; confirm location and booking conditions.'],
+        ['Priceline','https://www.priceline.com/','Travel booking site for hotels, flights, cars, and packages.','3.9','Comparing travel deals and packages','Multiple travel categories and deal formats.','Some discounted bookings have restrictions; check before payment.'],
+        ['Travelocity','https://www.travelocity.com/','Online travel agency for flights, hotels, and vacation packages.','3.8','Planning and comparing packaged trips','Trip planning tools and multi-part booking options.','Support and changes depend on ticket and supplier conditions.'],
+        ['Hopper','https://www.hopper.com/','Travel app for researching and booking travel options.','3.9','Mobile-first travel planning and fare monitoring','Price-watch features can help organize trip research.','Price forecasts are estimates; review fees and booking conditions.'],
+        ['Rome2Rio','https://www.rome2rio.com/','Route planner comparing transport options between places.','4.2','Understanding multi-mode routes','Combines route ideas across transport modes.','Schedules and fares can change; confirm directly with operators.'],
+        ['Trainline','https://www.thetrainline.com/','Rail and coach ticket search and booking platform.','4.0','Train travel in supported European markets','Route and ticket comparisons in one search.','Coverage and fees vary; operator rules apply to tickets.'],
+        ['Omio','https://www.omio.com/','Search and booking platform for train, bus, and flight travel.','4.0','Comparing transport across European routes','Multiple transport modes and operators can be compared.','Availability, service fees, and changes depend on provider.'],
+        ['GetYourGuide','https://www.getyourguide.com/','Marketplace for tours, tickets, and local activities.','4.0','Finding activities and attraction tickets','Activity descriptions and booking options in one place.','Check operator, meeting details, inclusions, and cancellation rules.'],
+        ['Viator','https://www.viator.com/','Marketplace for tours, activities, and travel experiences.','4.0','Comparing guided tours and experiences','Broad activity catalog and traveler feedback.','Experience quality varies by operator; verify logistics and terms.'],
+        ['Trip.com','https://www.trip.com/','Travel booking platform for flights, hotels, and transport.','4.0','International trip planning and bookings','Several travel services available through one platform.','Support, fare rules, and local availability vary by destination.']
+      ],
+      Learning: [
+        ['Coursera','https://www.coursera.org/','Online courses and credentials from universities and companies.','4.3','Structured courses and professional learning','Wide catalog and courses from partner institutions.','Certificates and subscriptions may cost extra; check course terms.'],
+        ['edX','https://www.edx.org/','Online courses and programs from universities and organizations.','4.3','Academic-style online learning','University-partnered courses and structured programs.','Some certificates and programs are paid; course access varies.'],
+        ['Khan Academy','https://www.khanacademy.org/','Free lessons and practice in academic subjects.','4.6','Self-paced school and foundational learning','Free learning materials and practice across many subjects.','Not a substitute for every formal course or local curriculum.'],
+        ['Udemy','https://www.udemy.com/','Marketplace of on-demand courses from independent instructors.','4.0','Learning practical skills at your own pace','Large topic selection and self-paced format.','Course depth and freshness vary by instructor; check previews and dates.'],
+        ['Udacity','https://www.udacity.com/','Technology-focused courses and career-oriented learning programs.','3.9','Technical skills and project-based study','Practical project focus in selected technology areas.','Program pricing and mentor availability should be checked in advance.'],
+        ['LinkedIn Learning','https://www.linkedin.com/learning/','Professional courses in business, creative, and technology topics.','4.1','Workplace and software skills','Short courses and professional topic organization.','Subscription and access depend on plan or institution.'],
+        ['Skillshare','https://www.skillshare.com/','Creative classes and project-based lessons.','3.9','Creative skills and hobby learning','Project-oriented classes across creative fields.','Subscription access and class quality vary by instructor.'],
+        ['Pluralsight','https://www.pluralsight.com/','Technology training and skill assessments for IT professionals.','4.0','Software development and IT learning','Structured technical paths and skills content.','Paid plans and catalog suitability depend on learning goals.'],
+        ['Codecademy','https://www.codecademy.com/','Interactive courses for programming and technical skills.','4.0','Getting started with coding practice','Interactive lessons provide hands-on practice.','Advanced topics may require paid plans or supplementary projects.'],
+        ['freeCodeCamp','https://www.freecodecamp.org/','Free coding curriculum and projects for web development.','4.5','Free, self-paced coding foundations','Free lessons, projects, and a supportive learning community.','Requires self-direction; credentials may not replace formal experience.'],
+        ['Duolingo','https://www.duolingo.com/','Language-learning app with short, gamified lessons.','4.0','Building a daily language-learning habit','Accessible bite-size practice and many language options.','Conversation fluency usually needs additional speaking practice.'],
+        ['Babbel','https://www.babbel.com/','Paid language-learning courses with structured lessons.','4.0','Guided language lessons for adult learners','Organized lessons and practical language content.','Subscription required for much content; supported languages vary.'],
+        ['FutureLearn','https://www.futurelearn.com/','Online courses from universities and cultural organizations.','3.9','Short courses and university-led topics','Partner organizations and social learning format.','Upgrade costs and course availability vary.'],
+        ['OpenLearn','https://www.open.edu/openlearn/','Free courses and learning resources from The Open University.','4.3','Free introductory study and exploration','Free learning materials across a varied subject catalog.','Short-course content may not equal formal credit or certification.'],
+        ['MIT OpenCourseWare','https://ocw.mit.edu/','Free course materials published by MIT.','4.5','Independent access to university course materials','Open access to lecture notes and course resources.','Typically self-guided; materials do not confer MIT credit.'],
+        ['Brilliant','https://brilliant.org/','Interactive lessons in math, science, and computer science.','4.0','Visual problem-solving and STEM practice','Interactive explanations and engaging practice problems.','Full catalog access is subscription-based.'],
+        ['MasterClass','https://www.masterclass.com/','Video lessons taught by well-known professionals and artists.','3.9','Inspirational, polished video lessons','High production quality and engaging instructors.','Subscription-based; inspirational content may offer limited feedback or practice.'],
+        ['DataCamp','https://www.datacamp.com/','Interactive training for data science, analytics, and coding.','4.0','Guided data and analytics practice','Hands-on browser exercises and structured paths.','Subscription and advanced project depth vary by plan.'],
+        ['Alison','https://alison.com/','Online learning platform offering courses across many subjects.','3.8','Exploring accessible course topics','Broad catalog with free learning access options.','Certificates and optional services may cost; check course recognition.'],
+        ['Quizlet','https://quizlet.com/','Study tools for flashcards, practice, and learning sets.','4.0','Revision and memorizing key concepts','Flexible study sets and quick practice formats.','User-created material can be inaccurate; verify important facts.']
+      ],
+      Money: [
+        ['PayPal','https://www.paypal.com/','Digital wallet and payment services for consumers and businesses.','4.0','Online payments and eligible transfers','Widely accepted checkout option in many markets.','Fees, holds, and buyer/seller protections depend on transaction and region.'],
+        ['Wise','https://wise.com/','International money transfer and multi-currency account service.','4.2','Comparing international transfer options','Up-front transfer estimates and multiple currency features.','Availability, limits, and fees vary by country and payment method.'],
+        ['Stripe','https://stripe.com/','Payment processing and financial infrastructure for businesses.','4.2','Online business payment integration','Flexible developer tools and payment options.','Setup, compliance, and processing costs require business planning.'],
+        ['Square','https://squareup.com/','Payment, point-of-sale, and business tools for merchants.','4.1','Small-business in-person and online payments','Hardware and software options for storefront workflows.','Availability, pricing, and features differ by country and plan.'],
+        ['Venmo','https://venmo.com/','Peer-to-peer payments and eligible merchant payments in the U.S.','3.9','Personal transfers within its supported market','Convenient transfers among participating users.','U.S.-focused; review privacy settings and transfer protections.'],
+        ['Cash App','https://cash.app/','Payment app with additional financial features in supported areas.','3.8','Everyday app-based payments in supported markets','Simple app experience and multiple available features.','Eligibility, fees, and protections vary; investment features involve risk.'],
+        ['Zelle','https://www.zellepay.com/','U.S. bank-linked service for sending money between enrolled users.','4.0','Transfers between people you know in the U.S.','Integrated through many participating banking apps.','Transfers may be difficult to reverse; send only to people you trust.'],
+        ['Revolut','https://www.revolut.com/','Financial app with payments, currency, and other features by region.','4.0','Multi-currency spending and app-based money tools','Combines multiple features within one app in supported markets.','Plans, limits, protections, and availability vary by country.'],
+        ['Xoom','https://www.xoom.com/','International transfer service from PayPal for eligible destinations.','3.9','Sending money or eligible payments internationally','Multiple delivery options for supported corridors.','Compare total fees, exchange rates, and recipient availability.'],
+        ['Western Union','https://www.westernunion.com/','International money transfer service with digital and agent options.','3.9','Transfer options including cash pickup in some locations','Large agent network and multiple delivery methods.','Fees and exchange-rate margins vary; verify recipient details carefully.'],
+        ['Remitly','https://www.remitly.com/','International remittance service for supported countries and corridors.','4.0','Sending remittances to supported destinations','Delivery choices and transfer tracking for eligible routes.','Rates, fees, delivery time, and limits depend on route and method.'],
+        ['Payoneer','https://www.payoneer.com/','Cross-border payments and business accounts for eligible users.','3.9','Freelancers and businesses working internationally','Payment tools designed for cross-border commerce.','Eligibility, withdrawal costs, and account features vary by region.'],
+        ['QuickBooks','https://quickbooks.intuit.com/','Accounting and bookkeeping products for small businesses.','4.0','Small-business bookkeeping and accounting workflows','Broad accounting features and integrations.','Subscription costs and setup complexity; not a substitute for tax advice.'],
+        ['FreshBooks','https://www.freshbooks.com/','Cloud accounting and invoicing software for small businesses.','4.0','Invoicing and tracking small-business finances','Accessible invoicing and expense workflows.','Plan limits and accounting needs vary; verify tax compliance locally.'],
+        ['Wave','https://www.waveapps.com/','Financial management and invoicing tools for small businesses.','3.9','Basic invoicing and bookkeeping exploration','Offers accessible entry-level business finance tools.','Paid features and availability change; check current pricing and support.'],
+        ['NerdWallet','https://www.nerdwallet.com/','Personal finance education and product comparison publisher.','4.0','Learning about and comparing finance products','Explanatory guides and comparison content.','Some links may be commercial; compare terms with providers directly.'],
+        ['Bankrate','https://www.bankrate.com/','Personal finance publisher covering rates and financial products.','4.0','Researching financial products and rate information','Broad educational content and comparison tools.','Rates change and eligibility varies; confirm directly with institutions.'],
+        ['Credit Karma','https://www.creditkarma.com/','Consumer finance platform with credit information and product offers.','3.8','Credit education and monitoring features in supported markets','Accessible credit-related tools and explanations.','Offers may be personalized or commercial; check data use and terms.'],
+        ['Coinbase','https://www.coinbase.com/','Digital asset platform for buying, selling, and learning about crypto.','3.6','Exploring cryptocurrency services','Prominent platform with learning resources and account tools.','Crypto is volatile and can lose value; fees and legal access vary by region.'],
+        ['Fidelity','https://www.fidelity.com/','Financial services firm with brokerage, retirement, and planning tools.','4.1','Researching investing and retirement accounts','Broad investing and planning resources.','Investments carry risk; fees, eligibility, and products vary. This is not financial advice.']
+      ]
+    };
+    const categoryMeta={All:['◫','All websites'],Shopping:['🛍️','Shopping'],Sell:['↗','Sell online'],Jobs:['💼','Jobs & careers'],Services:['✦','Services'],Travel:['✈️','Travel'],Learning:['📚','Learning'],Money:['💳','Money'],Saved:['♥','Saved sites']};
+    const categories=Object.keys(directory); const sites=categories.flatMap(category=>directory[category].map(row=>({name:row[0],url:row[1],description:row[2],score:Number(row[3]),best:row[4],upside:row[5],tradeoff:row[6],category})));
+    let selected='All', saved=load('scout-saved',[]); const searchEl=document.getElementById('search'),cardsEl=document.getElementById('cards');
+    function load(key,fallback){try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}}
+    function esc(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    function setCategory(category){selected=category;document.querySelectorAll('.nav-button,.chip').forEach(button=>{const active=button.dataset.category===category;button.classList.toggle('active',active);if(button.classList.contains('chip'))button.setAttribute('aria-pressed',String(active));else button.setAttribute('aria-current',active?'page':'false')});document.getElementById('breadcrumb-current').textContent=categoryMeta[category]?.[1]||category;document.getElementById('sites-title').textContent=category==='Saved'?'Your saved websites':category==='All'?'Popular destinations':`${categoryMeta[category]?.[1]||category} websites`;render()}
+    function render(){const term=searchEl.value.trim().toLowerCase();let results=sites.filter(site=>(selected==='All'||selected==='Saved'?selected!=='Saved'||saved.includes(site.name):site.category===selected)&&(!term||`${site.name} ${site.category} ${site.description} ${site.best} ${site.upside} ${site.tradeoff}`.toLowerCase().includes(term)));if(document.getElementById('sort').value==='score')results.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));else results.sort((a,b)=>a.name.localeCompare(b.name));
+      cardsEl.innerHTML=results.map((site,index)=>{const isSaved=saved.includes(site.name),domain=esc(new URL(site.url).hostname.replace(/^www\./,'')),safeName=esc(site.name),stars='★'.repeat(Math.round(site.score))+'☆'.repeat(5-Math.round(site.score));return `<article class="card" style="--tint:${['#e8f4ff','#fff2df','#e8f7eb','#f3eaff','#e9f4ff'][index%5]};animation-delay:${Math.min(index,8)*22}ms"><div class="card-top"><span class="site-icon" aria-hidden="true">${categoryMeta[site.category][0]}</span><div class="card-actions"><span class="badge">${esc(site.category)}</span><button class="save-button${isSaved?' saved':''}" type="button" data-save="${safeName}" aria-label="${isSaved?'Remove':'Save'} ${safeName} ${isSaved?'from':'to'} saved websites" aria-pressed="${isSaved}">${isSaved?'♥':'♡'}</button></div></div><h3>${safeName}</h3><p>${esc(site.description)}</p><div class="rating-row" aria-label="Scout guide score ${site.score} out of 5"><span class="stars" aria-hidden="true">${stars}</span><span class="score">${site.score.toFixed(1)}</span><span class="score-caption">Scout guide score</span></div><div class="card-bottom"><a class="card-link" href="${esc(site.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${safeName}; opens in a new tab">Visit website <span aria-hidden="true">→</span></a><span class="domain">${domain}</span></div><button class="detail-toggle" type="button" aria-expanded="false">▾ See overview & trade-offs</button><div class="details"><p class="detail-line"><strong>Best for:</strong> ${esc(site.best)}</p><p class="detail-line up"><strong>Upside:</strong> ${esc(site.upside)}</p><p class="detail-line down"><strong>Trade-off:</strong> ${esc(site.tradeoff)}</p></div></article>`}).join('');
+      cardsEl.style.display=results.length?'grid':'none';document.getElementById('empty').style.display=results.length?'none':'block';document.getElementById('empty-title').textContent=selected==='Saved'&&!saved.length?'Your shortlist is ready':'No websites found';document.getElementById('empty-copy').textContent=selected==='Saved'&&!saved.length?'Tap the heart on any card to keep a site here for later.':'Try another search or select a different section.';document.getElementById('result-count').textContent=`${results.length} ${results.length===1?'site':'sites'}${selected==='Saved'?' saved':''}`;document.getElementById('clear-search').style.display=term?'block':'none';document.getElementById('shortcut-hint').style.display=term?'none':'block';document.getElementById('saved-total').textContent=saved.length;document.getElementById('reset-filters').style.display=selected==='Saved'&&!saved.length?'none':'inline-block';document.getElementById('toolbar-note').textContent=selected==='Money'?'Compare carefully; financial products have risks and vary by region.':'Open a card for its best-for note, upside, and trade-off.'}
+    const nav=document.getElementById('category-nav');[['All',sites.length],...categories.map(category=>[category,directory[category].length]),['Saved',saved.length]].forEach(([category,count])=>{const meta=categoryMeta[category],button=document.createElement('button');button.type='button';button.className=`nav-button${category==='All'?' active':''}`;button.dataset.category=category;button.innerHTML=`<span class="nav-icon" aria-hidden="true">${meta[0]}</span>${meta[1]}<span class="nav-count">${count}</span>`;button.setAttribute('aria-current',category==='All'?'page':'false');button.addEventListener('click',()=>setCategory(category));nav.appendChild(button)});
+    const chips=document.getElementById('category-chips');[['All','Everything',sites.length],...categories.map(category=>[category,category,directory[category].length])].forEach(([category,label,count])=>{const button=document.createElement('button');button.type='button';button.className=`chip${category==='All'?' active':''}`;button.dataset.category=category;button.textContent=`${label} · ${count}`;button.setAttribute('aria-pressed',String(category==='All'));button.addEventListener('click',()=>setCategory(category));chips.appendChild(button)});
+    document.getElementById('total-sites').textContent=sites.length;document.getElementById('total-categories').textContent=categories.length;
+    document.querySelectorAll('.intent').forEach(button=>button.addEventListener('click',()=>{setCategory(button.dataset.go);document.getElementById('sites-title').scrollIntoView({behavior:'smooth',block:'start'})}));
+    cardsEl.addEventListener('click',event=>{const toggle=event.target.closest('.detail-toggle');if(toggle){const panel=toggle.nextElementSibling,open=panel.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'▴ Hide overview & trade-offs':'▾ See overview & trade-offs';return}const button=event.target.closest('[data-save]');if(!button)return;const name=button.dataset.save;saved=saved.includes(name)?saved.filter(item=>item!==name):[...saved,name];try{localStorage.setItem('scout-saved',JSON.stringify(saved))}catch{}render();const savedNav=document.querySelector('.nav-button[data-category="Saved"] .nav-count');if(savedNav)savedNav.textContent=saved.length;showToast(`${name} ${saved.includes(name)?'saved for later':'removed from saved sites'}`)});
+    function showToast(message){const toast=document.getElementById('toast');toast.textContent=message;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),1900)}
+    searchEl.addEventListener('input',render);document.getElementById('sort').addEventListener('change',render);document.getElementById('clear-search').addEventListener('click',()=>{searchEl.value='';render();searchEl.focus()});document.getElementById('reset-filters').addEventListener('click',()=>{searchEl.value='';setCategory('All')});
+    const themeButton=document.getElementById('theme-toggle');function setTheme(theme){document.documentElement.dataset.theme=theme;themeButton.textContent=theme==='dark'?'☀':'☾';themeButton.setAttribute('aria-label',`Switch to ${theme==='dark'?'light':'dark'} mode`);try{localStorage.setItem('scout-theme',theme)}catch{}}let theme='light';try{theme=localStorage.getItem('scout-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}setTheme(theme);themeButton.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+    document.addEventListener('keydown',event=>{if(event.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){event.preventDefault();searchEl.focus()}if(event.key==='Escape'&&document.activeElement===searchEl){searchEl.value='';render();searchEl.blur()}});render();
   </script>
-</body>
-</html>
+</body></html>
